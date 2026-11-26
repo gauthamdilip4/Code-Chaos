@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeNavigator AI | Decision Engine</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-light">
+
+    <nav class="navbar navbar-dark bg-black border-bottom border-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🚀 LifeNavigator <span class="text-primary">AI</span></a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6" id="input-card">
+                <div class="card bg-secondary text-white p-4 shadow-lg border-0">
+                    <h2 class="text-center mb-4">What's your next move?</h2>
+                    
+                    <label>Current Life Stage</label>
+                    <select id="stage" class="form-select mb-3 bg-dark text-white border-primary">
+                        <option value="10th">Just passed 10th</option>
+                        <option value="12th">Just finished 12th</option>
+                        <option value="degree">Finished Degree</option>
+                        <option value="startup">Looking to start Business</option>
+                    </select>
+
+                    <label>Budget Level</label>
+                    <select id="budget" class="form-select mb-3 bg-dark text-white border-primary">
+                        <option value="low">Low (Govt Schemes/Scholarships)</option>
+                        <option value="medium">Medium (Partial investment/Loans)</option>
+                        <option value="high">Flexible (Private/Abroad)</option>
+                    </select>
+
+                    <button onclick="generateRoadmap()" class="btn btn-primary w-100 fw-bold py-2 mt-3">GENERATE SMART PATH</button>
+                </div>
+            </div>
+
+            <div class="col-md-8 d-none" id="result-page">
+                <button onclick="window.location.reload()" class="btn btn-outline-light btn-sm mb-3">← Back to start</button>
+                <div class="card bg-black border-primary p-5 shadow-lg">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h1 id="path-title" class="text-primary"></h1>
+                        <div id="risk-badge" class="badge p-2"></div>
+                    </div>
+
+                    <div class="timeline" id="timeline-content">
+                        </div>
+
+                    <div class="mt-4 p-3 bg-dark border-start border-4 border-warning">
+                        <h5 class="text-warning">Government Support Available:</h5>
+                        <p id="govt-scheme" class="mb-0"></p>
+                    </div>
+                    <!-- additional suggestions section -->
+                    <div id="extras-section" class="mt-4 p-3 bg-dark border-start border-4 border-info d-none">
+                        <h5 class="text-info">Additional Suggestions:</h5>
+                        <ul id="extras-list" class="mb-0"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
